@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+
+        <meta charset="UTF-8">
+        <title>Головна сторінка | Testing</title>
+        <head>
+            <link rel="icon" type="image/png" href="logo.png">
+        </head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-dark: #0a0a0f;
+            --accent-blue: #00f2ff;
+            --accent-gold: #ffcc00;
+            --accent-purple: #bf5af2;
+            --glass: rgba(255, 255, 255, 0.07);
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Exo 2', sans-serif;
+        }
+
+        body {
+            background: var(--bg-dark);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+            color: #fff;
+        }
+
+        .bg-layer {
+            position: fixed;
+            inset: 0;
+            background: url('background.png') no-repeat center center;
+            background-size: cover;
+            filter: brightness(0.5) contrast(1.1) blur(3px);
+            z-index: -2;
+            transform: scale(1.02);
+        }
+
+        .bg-overlay {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at center, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.6) 100%);
+            z-index: -1;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1000px;
+            padding: 40px 20px;
+            text-align: center;
+            animation: fadeIn 1.2s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header h1 {
+            font-size: 3.2rem;
+            font-weight: 900;
+            letter-spacing: 10px;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            color: #fff;
+            text-shadow: 0 0 30px rgba(0, 242, 255, 0.4);
+        }
+
+        .promo-section {
+            max-width: 750px;
+            margin: 0 auto 45px;
+            padding: 30px;
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(12px);
+        }
+
+        .promo-text {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            font-weight: 400;
+            color: #eee;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .promo-text b {
+            color: var(--accent-blue);
+            text-transform: uppercase;
+        }
+
+        .hub-grid {
+            display: flex;
+            gap: 25px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .panel {
+            position: relative;
+            width: 290px;
+            height: 180px;
+            background: var(--glass);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 25px;
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(10px);
+            transition: var(--transition);
+        }
+
+        .panel:hover {
+            background: rgba(255, 255, 255, 0.12);
+            transform: translateY(-12px);
+            border-color: var(--panel-color);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5), 0 0 25px var(--panel-color);
+        }
+
+        .panel i {
+            font-size: 2.8rem;
+            color: #fff;
+            margin-bottom: 15px;
+            filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.3));
+        }
+
+        .panel span {
+            font-weight: 800;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #fff;
+        }
+
+        .p-auto {
+            --panel-color: var(--accent-gold);
+        }
+
+        .p-tester {
+            --panel-color: var(--accent-blue);
+        }
+
+        .p-skins {
+            --panel-color: var(--accent-purple);
+        }
+
+        .back-btn {
+            margin-top: 50px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #fff;
+            padding: 12px 30px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            transition: 0.3s;
+            text-transform: uppercase;
+            opacity: 0.6;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .back-btn:hover {
+            opacity: 1;
+            border-color: var(--accent-blue);
+            background: rgba(0, 242, 255, 0.1);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="bg-layer"></div>
+    <div class="bg-overlay"></div>
+
+    <div class="container">
+        <div class="header">
+            <h1>Для відділу тестування!</h1>
+            <div style="color: var(--accent-blue); letter-spacing: 5px; margin-bottom: 30px; font-weight: 700;">
+                Збірник команд
+            </div>
+        </div>
+
+        <section class="promo-section">
+            <p class="promo-text">
+                <b>UKRAINE GTA</b> - це реалістична онлайн гра про нашу країну, в якій відтворена вся краса наших міст,
+                справжніх авто, де ти зможеш попрацювати на реально крутих роботах. <br><br>
+                Запрошуємо тебе відчути цю теплу атмосферу української гри та знайти серед українських гравців справжніх
+                друзів!
+            </p>
+        </section>
+
+        <div class="hub-grid">
+            <a href="https://docs.google.com/document/d/1-I4Lb1rgzsQOaLG-lgy5WY5SNkCIPU0O_xCiypWeWCw/edit?tab=t.0" target="_blank" class="panel p-auto">
+                <i class="fas fa-car"></i>
+                <span>Таблиця авто</span>
+            </a>
+
+            <a href="tester.html" class="panel p-tester">
+                <i class="fas fa-code"></i>
+                <span>Команди</span>
+            </a>
+
+            <a href="https://docs.google.com/document/d/1zC_yr-X09brPO5qB7r9NKzP2twE76trfEGSKzd96SFI/edit?tab=t.0" target="_blank" class="panel p-skins">
+                <i class="fas fa-tshirt"></i>
+                <span>Таблиця скінів</span>
+            </a>
+        </div>
+
+
+    </div>
+
+</body>
+
+</html>

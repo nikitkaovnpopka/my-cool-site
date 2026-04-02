@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Помічник тестера</title>
+    <link rel="icon" type="image/png" href="logo.png">
+    <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;800&family=Fira+Code:wght@400;500&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            /* ЗАМІНИ background.jpg НА НАЗВУ СВОГО ФАЙЛУ */
+            --bg-image: url('background.png');
+            --bg-color: #05080f;
+            --sidebar-bg: rgba(13, 17, 23, 0.85);
+            /* Трохи прозоріше, щоб бачити фон */
+            --card-bg: rgba(22, 27, 34, 0.6);
+            --primary-cyan: #00f2fe;
+            --text-main: #ffffff;
+            --text-dim: #29c6c6;
+            --border-color: rgba(4, 121, 255, 0.4);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Exo 2', sans-serif;
+        }
+
+        body {
+            color: var(--text-main);
+            height: 100vh;
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            background-color: var(--bg-color);
+            /* Колір на випадок, якщо фото не завантажиться */
+        }
+
+        /* Стилі для фонового зображення */
+        .bg-fixed {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--bg-image) no-repeat center center;
+            background-size: cover;
+            z-index: -2;
+        }
+
+        /* Напівпрозорий шар поверх фото для читабельності тексту */
+        .bg-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(5, 8, 15, 0.6);
+            /* Затемнення */
+            backdrop-filter: blur(4px);
+            /* Легке розмиття фону */
+            z-index: -1;
+        }
+
+        /* Далі твої стилі без змін */
+        .sidebar {
+            background: var(--sidebar-bg);
+            border-right: 1px solid var(--border-color);
+            padding: 30px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            overflow-y: auto;
+            position: relative;
+            z-index: 10;
+        }
+
+        .sidebar-brand {
+            color: var(--primary-cyan);
+            font-weight: 800;
+            font-size: 1.5rem;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .nav-item {
+            padding: 12px 15px;
+            border-radius: 10px;
+            color: var(--text-dim);
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        .nav-item:hover {
+            background: rgba(255, 255, 255, 0.05);
+            color: #fff;
+        }
+
+        .nav-item.active {
+            background: var(--primary-cyan);
+            color: #000;
+        }
+
+        .content-area {
+            padding: 50px;
+            overflow-y: auto;
+            position: relative;
+            z-index: 10;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            border-left: 4px solid var(--primary-cyan);
+            padding-left: 15px;
+            color: var(--primary-cyan);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 15px;
+        }
+
+        .cmd-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 20px;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: 0.3s;
+            backdrop-filter: blur(5px);
+        }
+
+        .cmd-card:hover {
+            border-color: var(--primary-cyan);
+            transform: translateX(8px);
+            background: rgba(0, 242, 254, 0.1);
+        }
+
+        .cmd-name {
+            color: var(--primary-cyan);
+            font-family: 'Fira Code', monospace;
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        .btn-home {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            padding: 10px 20px;
+            background: var(--card-bg);
+            color: white;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: bold;
+            z-index: 100;
+        }
+
+        #toast {
+            position: fixed;
+            bottom: 80px;
+            right: 20px;
+            background: var(--primary-cyan);
+            color: #000;
+            padding: 10px 20px;
+            border-radius: 8px;
+            opacity: 0;
+            transition: 0.3s;
+            z-index: 1000;
+            font-weight: bold;
+        }
+
+        #toast.active {
+            opacity: 1;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="bg-fixed"></div>
+    <div class="bg-overlay"></div>
+
+    <div id="toast">Команда скопійована!</div>
+
+    <aside class="sidebar">
+        <div class="sidebar-brand">Категорії</div>
+        <div class="nav-item active" onclick="showTab(1, this)">1.КЛАНИ ТА ВІЙНИ</div>
+        <div class="nav-item" onclick="showTab(2, this)">2. Вантаж</div>
+        <div class="nav-item" onclick="showTab(3, this)">3. Фракції</div>
+        <div class="nav-item" onclick="showTab(4, this)">4. Роботи</div>
+        <div class="nav-item" onclick="showTab(5, this)">5. Арена</div>
+        <div class="nav-item" onclick="showTab(6, this)">6. Бізнес</div>
+        <div class="nav-item" onclick="showTab(7, this)">7. Права</div>
+        <div class="nav-item" onclick="showTab(8, this)">8. Чистка</div>
+        <div class="nav-item" onclick="showTab(9, this)">9. Бомба</div>
+        <div class="nav-item" onclick="showTab(10, this)">10. Машина</div>
+        <div class="nav-item" onclick="showTab(11, this)">11. Конти</div>
+        <div class="nav-item" onclick="showTab(12, this)">12. Тex Zone</div>
+        <div class="nav-item" onclick="showTab(13, this)">13. Монобанк</div>
+    </aside>
+
+    <main class="content-area">
+        <div id="tab-1" class="tab-content active">
+            <h2>КЛАНИ ТА ВІЙНИ</h2>
+            <div class="grid">
+                <div class="cmd-card" onclick="copy('/gclanrating')"><span class="cmd-name">/gclanrating</span>
+                    <p>+5000 рейтингу</p>
+                </div>
+                <div class="cmd-card" onclick="copy('/deleteclan')"><span class="cmd-name">/deleteclan</span>
+                    <p>Видалити клан (id)</p>
+                </div>
+                <div class="cmd-card" onclick="copy('/create_war')"><span class="cmd-name">/create_war</span>
+                    <p>Старт бізвару</p>
+                </div>
+                <div class="cmd-card" onclick="copy('/create_war')"><span class="cmd-name">/create_war</span>
+                    <p>id-clan id-clan - старт бізвару</p>
+                </div>
+                 <div class="cmd-card" onclick="copy('/setcartelclan')"><span class="cmd-name">/setcartelclan</span>
+                    <p>'1- Київ ' '2- Дніпро' '3- Харків' - встановлює клан на картель</p>
+                </div>
+                <div class="cmd-card" onclick="copy('/clear_block_clan')"><span class="cmd-name">/clear_block_clan</span>
+                    <p>убрать блокировку 24 часа для клана принимает аргументы ( clan_id ).</p>
+                </div>
+                <div class="cmd-card" onclick="copy('/give_order_police')"><span class="cmd-name">/give_order_police</span>
+                    <p>Відобразить клан в планшеті ( рейд )</p>
+                </div>
+                <div class="cmd-card" onclick="copy('/CreatePackages')"><span class="cmd-name">/CreatePackages</span>
+                    <p>команда на спавн закладок</p>
+                </div>
+                <div class="cmd-card" onclick="copy('/honor_clan id_clan count')"><span class="cmd-name">/honor_clan id_clan count</span>
+                    <p>очки чести</p>
+                </div>
+                 <div class="cmd-card" onclick="copy('/wartime')"><span class="cmd-name">/wartime</span>
+                    <p>перелік запланованих битв за бізнеси (для гравця з нееоф.орг. та адміна)</p>
+                </div>
+                 <div class="cmd-card" onclick="copy('/capture')"><span class="cmd-name">/capture</span>
+                    <p>запуск битви за територію (для гравця з нееоф.орг. з рангом старший +)</p>
+                </div>       
+            </div>
+        </div>
+    </main>
+
+    <a href="index.html" class="btn-home">← НА ГОЛОВНУ</a>
+
+    <script>
+        function showTab(num, el) {
+            document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            el.classList.add('active');
+            const targetTab = document.getElementById('tab-' + num);
+            if (targetTab) targetTab.classList.add('active');
+        }
+
+        function copy(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                const t = document.getElementById('toast');
+                t.classList.add('active');
+                setTimeout(() => t.classList.remove('active'), 2000);
+            });
+        }
+    </script>
+</body>
+
+</html>
